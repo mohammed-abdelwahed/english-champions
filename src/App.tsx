@@ -22,10 +22,11 @@ function makeUnit(u: Unit, key: string): Ch[] {
   out.push({ t: 'mc', q: 'Listen and choose', speak: o[1].w, a: o[1].w, w: pool(o[1].w).map((x) => x.w) });
   out.push({ t: 'match', q: 'Match the words with the pictures', pairs: o.slice(0, 4).map((x) => [x.w, x.e]) });
   out.push({ t: 'mc', q: 'What does this word mean?', big: o[2].w, speak: o[2].w, a: o[2].ar, w: pool(o[2].w, 2).map((x) => x.ar) });
-  out.push({ t: 'spell', q: 'Spell the word', big: o[3].e, word: o[3].w.replace(/ /g, ''), speak: o[3].w });
+  const sp = o.filter((x) => x.w.replace(/ /g, '').length <= 9 && !x.w.includes(' ')); const s1 = sp[0] || o[3], s2 = sp[1] || o[4];
+  out.push({ t: 'spell', q: 'Spell the word', big: s1.e, word: s1.w, speak: s1.w });
   u.sents.slice(0, 2).forEach((s, i) => out.push({ t: 'mc', q: s.s.replace(s.k, '_____'), a: s.k, w: s.x.slice(0, 2) }));
   out.push({ t: 'order', q: 'Put the words in order', words: u.sents[2].s.split(' '), sentence: u.sents[2].s });
-  out.push({ t: 'spell', q: 'Spell the word', big: o[4].e, word: o[4].w.replace(/ /g, ''), speak: o[4].w });
+  out.push({ t: 'spell', q: 'Spell the word', big: s2.e, word: s2.w, speak: s2.w });
   out.push({ t: 'mc', q: 'Listen and choose', speak: o[5].w, a: o[5].w, w: pool(o[5].w).map((x) => x.w) });
   out.push({ t: 'mc', q: u.sents[2].s.replace(u.sents[2].k, '_____'), a: u.sents[2].k, w: u.sents[2].x.slice(0, 2) });
   return out;
@@ -77,7 +78,7 @@ function Order({ ch, id, good, bad, done }: any) {
     {!done && got.length > 0 && <button className="btn ghost" onClick={() => setGot([])}>↺ Reset</button>}</>;
 }
 
-interface Student { name: string; klass: string; school: string; grade: string }
+interface Student { name: string; grade: string }
 interface Prog { [gradeUnit: string]: number } // stars 1-3
 const KEY = 'yasmin-english-v1';
 const stars = (n: number, max = 3) => '★'.repeat(n) + '☆'.repeat(max - n);
@@ -85,7 +86,7 @@ const stars = (n: number, max = 3) => '★'.repeat(n) + '☆'.repeat(max - n);
 export function App() {
   const [st, setSt] = useState<Student | null>(null); const [prog, setProg] = useState<Prog>({});
   const [unit, setUnit] = useState<number | null>(null); const [view, setView] = useState<'home' | 'cert'>('home');
-  const [form, setForm] = useState({ name: '', klass: '', school: '', grade: '' });
+  const [form, setForm] = useState({ name: '', grade: '' });
   useEffect(() => { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) { setSt(s.st); setProg(s.prog || {}); } } catch {} }, []);
   const save = (s: Student | null, p: Prog) => { try { localStorage.setItem(KEY, JSON.stringify({ st: s, prog: p })); } catch {} };
   const grade = st ? GRADES.find((g) => g.id === st.grade)! : null;
@@ -103,8 +104,6 @@ function Start({ form, setForm, onGo }: any) {
   const ready = form.name.trim() && form.grade;
   return <section className="card"><h1>Welcome, little champion! 👋</h1><p className="sub">أهلًا بك! اختر صفك وأدخل بياناتك لتبدأ الرحلة.</p>
     <label>Student name · اسم الطالب<input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Your name" /></label>
-    <label>Class · الفصل<input value={form.klass} onChange={(e) => setForm({ ...form, klass: e.target.value })} placeholder="e.g. 4/A" /></label>
-    <label>School · المدرسة<input value={form.school} onChange={(e) => setForm({ ...form, school: e.target.value })} placeholder="School name" /></label>
     <h2>Choose your grade · اختر الصف</h2>
     {['Primary', 'Preparatory'].map((stg) => <div key={stg}><h4 className="stg">{stg === 'Primary' ? 'Primary · المرحلة الابتدائية' : 'Preparatory · المرحلة الإعدادية'}</h4>
       <div className="grades">{GRADES.filter((g) => g.stage === stg).map((g) => <button key={g.id} className={'grade' + (form.grade === g.id ? ' on' : '') + (g.ready ? '' : ' soon')} onClick={() => setForm({ ...form, grade: g.id })}>
@@ -114,7 +113,7 @@ function Start({ form, setForm, onGo }: any) {
 function Map({ st, grade, prog, onUnit, onCert, onSwitch }: any) {
   const total = grade.units.length; const done = grade.units.filter((_: any, i: number) => prog[grade.id + ':' + i]).length;
   const sum = grade.units.reduce((a: number, _: any, i: number) => a + (prog[grade.id + ':' + i] || 0), 0);
-  return <section><div className="card hello"><div><h2>Hi {st.name}! 🌟</h2><p>{grade.name} · {grade.ar}{st.klass ? ' · ' + st.klass : ''}</p></div>
+  return <section><div className="card hello"><div><h2>Hi {st.name}! 🌟</h2><p>{grade.name} · {grade.ar}</p></div>
     <div className="score"><b>{sum}</b> ★<br /><small>{done}/{total} units</small></div></div>
     {!grade.ready ? <div className="card"><h3>This grade is coming soon ⏳</h3><p>هذا الصف قيد الإعداد وسيُضاف قريبًا. اختر صفًا آخر الآن.</p></div> :
       <div className="units">{grade.units.map((u: Unit, i: number) => { const s = prog[grade.id + ':' + i] || 0; const open = i === 0 || prog[grade.id + ':' + (i - 1)] || new URLSearchParams(location.search).has('preview');
@@ -137,7 +136,7 @@ function Play({ grade, idx, onExit, onFinish }: any) {
 function Cert({ st, grade, prog, onBack }: any) {
   const sum = grade.units.reduce((a: number, _: any, i: number) => a + (prog[grade.id + ':' + i] || 0), 0);
   return <section><div className="cert"><div className="cb">🏅</div><h1>Certificate of Achievement</h1><p>شهادة تقدير</p><p>This certificate is proudly awarded to</p><h2>{st.name}</h2>
-    <p>{grade.name} · {grade.ar}{st.klass ? ' · ' + st.klass : ''}{st.school ? ' · ' + st.school : ''}</p><p>for completing all {grade.units.length} units with <b>{sum}</b> stars ⭐</p>
+    <p>{grade.name} · {grade.ar}</p><p>for completing all {grade.units.length} units with <b>{sum}</b> stars ⭐</p>
     <p className="sig">Miss Yasmin Gomaa · ميس ياسمين جمعة</p></div>
     <div className="actions"><button className="btn" onClick={() => window.print()}>🖨 Print</button><button className="btn ghost" onClick={onBack}>Back</button></div></section>;
 }
