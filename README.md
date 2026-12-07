@@ -1,6 +1,28 @@
-# English Champions – لعبة اللغة الإنجليزية
+# English Champions | لعبة اللغة الإنجليزية
+
+**[Play it live | جرّب اللعبة](https://mohammed-abdelwahed.github.io/english-champions/)**
+
+An interactive English-learning game for Egyptian students from Primary 1 to Preparatory 3, made for Miss Yasmin Gomaa. Bilingual interface (English and Arabic), runs in any browser.
+
 لعبة تعليمية تفاعلية للغة الإنجليزية من الصف الأول الابتدائي إلى الثالث الإعدادي، باسم ميس ياسمين جمعة.
-- يكتب الطالب اسمه ويختار صفه، ثم تعمل اللعبة بوحدات هذا الصف.
-- كل الصفوف التسعة متاحة (الابتدائي ١–٦ والإعدادي ١–٣)، مبنية على وحدات الفصل الدراسي الأول في كتب وزارة التربية والتعليم المصرية (العام ٢٠٢٥/٢٠٢٦ للابتدائي و٢٠٢٦/٢٠٢٧ للإعدادي).
-- تعمل على GitHub Pages: الملفات index.html و app.js و app.css. التقدم يُحفظ في متصفح الطالب.
-- بناء الكود المصدري: npx esbuild src/main.tsx --bundle --minify --outfile=app.js --jsx=automatic
+
+<img width="720" alt="English Champions start screen" src="https://github.com/user-attachments/assets/265197fb-900c-4b35-bd05-704f185e16a7" />
+
+## Features
+- The student types a name and picks a grade; the game loads that grade's units.
+- All nine grades available (Primary 1 to 6, Preparatory 1 to 3), based on first-term units of the Egyptian Ministry of Education books (2025/2026 for primary, 2026/2027 for preparatory).
+- Progress is saved in the student's browser. No account, no server, no tracking.
+- Static site on GitHub Pages: `index.html`, `app.js`, `app.css`.
+
+المميزات: يكتب الطالب اسمه ويختار صفه فتعمل اللعبة بوحدات هذا الصف، وكل الصفوف التسعة متاحة، والتقدم يُحفظ في متصفح الطالب.
+
+## Build from source
+```bash
+npx esbuild src/main.tsx --bundle --minify --outfile=app.js --jsx=automatic
+```
+Stack: TypeScript and React, bundled with esbuild.
+
+## License and reuse
+All rights reserved by the author. Made for a specific teacher and class; please ask before reuse. Contact: https://wa.me/96871787129
+
+Author: [Mohammed Abdelwahed](https://github.com/mohammed-abdelwahed), software developer since 2007.
