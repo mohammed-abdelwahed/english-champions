@@ -22,6 +22,10 @@ npx esbuild src/main.tsx --bundle --minify --outfile=app.js --jsx=automatic
 ```
 Stack: TypeScript and React, bundled with esbuild.
 
+## Project status
+
+Live on GitHub Pages and maintained as a static browser app. Student progress stays on the student's own device; there is no account, server, or tracking.
+
 ## License and reuse
 All rights reserved by the author. Made for a specific teacher and class; please ask before reuse. Contact: https://wa.me/96871787129
 
