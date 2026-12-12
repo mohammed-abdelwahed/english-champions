@@ -1,0 +1,25 @@
+{
+  "name": "english-champions",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Bilingual English-learning game for Primary 1 to Preparatory 3 in Egypt",
+  "homepage": "https://mohammed-abdelwahed.github.io/english-champions/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mohammed-abdelwahed/english-champions.git"
+  },
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "esbuild src/main.tsx --bundle --minify --outfile=app.js --jsx=automatic",
+    "preview": "python3 -m http.server 8000"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0",
+    "@types/react": "18.3.1",
+    "@types/react-dom": "18.3.1"
+  }
+}
