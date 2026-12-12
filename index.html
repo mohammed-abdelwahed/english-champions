@@ -10,4 +10,17 @@
 <meta name="twitter:title" content="English Champions">
 <meta name="twitter:description" content="A bilingual English-learning game for Primary 1 to Preparatory 3 students in Egypt.">
 <meta name="twitter:image" content="https://github.com/user-attachments/assets/265197fb-900c-4b35-bd05-704f185e16a7">
-</head><body><div id="root"></div><script src="app.js"></script></body></html>
+<meta name="theme-color" content="#2563eb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="English Champions">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+</head><body><div id="root"></div><script src="app.js"></script><script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body></html>
