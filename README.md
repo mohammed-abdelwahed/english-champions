@@ -17,10 +17,14 @@ An interactive English-learning game for Egyptian students from Primary 1 to Pre
 المميزات: يكتب الطالب اسمه ويختار صفه فتعمل اللعبة بوحدات هذا الصف، وكل الصفوف التسعة متاحة، والتقدم يُحفظ في متصفح الطالب.
 
 ## Build from source
+
 ```bash
-npx esbuild src/main.tsx --bundle --minify --outfile=app.js --jsx=automatic
+npm install
+npm run build
+npm run preview
 ```
-Stack: TypeScript and React, bundled with esbuild.
+
+`npm run build` bundles `src/main.tsx` to the published `app.js` with esbuild. Stack: TypeScript and React.
 
 ## Project status
 
